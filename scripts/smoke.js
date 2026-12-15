@@ -17,7 +17,7 @@ const { setTimeout: wait } = require("node:timers/promises");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const dir = fs.mkdtempSync(
-  require("node:path").join(require("node:os").tmpdir(), "opensky-test-"),
+  require("node:path").join(require("node:os").tmpdir(), "opendive-test-"),
 );
 app.setPath("userData", dir);
 delete process.env.OPENAI_API_KEY;
@@ -221,7 +221,7 @@ app
       await waitForLabel("Test" + i);
       times.push(performance.now() - begin);
     }
-    if (process.env.OPENSKY_SAMPLE_TIMES)
+    if (process.env.OPENDIVE_SAMPLE_TIMES)
       console.log(
         JSON.stringify({ labelMs: times.map((t) => Number(t.toFixed(3))) }),
       );
