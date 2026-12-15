@@ -1,4 +1,4 @@
-const repository = "saadkamal/opensky";
+const repository = "Aryan418-dev/opendive";
 const github = "https://github.com/" + repository + "/releases";
 const catalog =
   "https://api.github.com/repos/" + repository + "/releases?per_page=30";

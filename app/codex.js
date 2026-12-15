@@ -125,7 +125,7 @@ class Server {
   async account() {
     await this.request("initialize", {
       clientInfo: {
-        name: "opensky",
+        name: "opendive",
         title: "OpenDive",
         version: require("../package.json").version,
       },
