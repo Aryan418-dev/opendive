@@ -6,7 +6,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; media-src 'self' blob:; style-src 'self' 'unsafe-inline'"
     />
-    <title>Opensky</title>
+    <title>OpenDive</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -15,13 +15,13 @@
         <img
           src="../assets/icon.svg"
           width="32"
-          alt="Opensky"
-          title="Drag to move Opensky"
+          alt="OpenDive"
+          title="Drag to move OpenDive"
         />
         <input
           id="prompt"
           dir="auto"
-          placeholder="Ask Opensky to do something…"
+          placeholder="Ask OpenDive to do something…"
           autocomplete="off"
           aria-label="Command"
         />
@@ -65,7 +65,7 @@
         <header>
           <img src="../assets/icon.svg" width="36" alt="" />
           <div>
-            <strong id="title">Welcome to Opensky</strong
+            <strong id="title">Welcome to OpenDive</strong
             ><small id="subtitle">Set up your desktop assistant</small>
           </div>
           <button type="button" id="back" aria-label="Close settings">×</button>
@@ -182,7 +182,7 @@
         </section>
         <section id="optionsPage" hidden>
           <div class="row">
-            <label>Show Opensky</label><kbd id="shortcut"></kbd>
+            <label>Show OpenDive</label><kbd id="shortcut"></kbd>
           </div>
           <label class="row" for="pointerMode">
             Pointer tolerance
@@ -194,11 +194,11 @@
           </label>
           <p id="pointerHint">
             Choose Controller for stick drift. Larger movements still pause
-            Opensky. Changes apply immediately.
+            OpenDive. Changes apply immediately.
           </p>
           <div class="permission">
             <div>
-              <strong id="appVersion">Opensky</strong>
+              <strong id="appVersion">OpenDive</strong>
               <p id="updateStatus" aria-live="polite">Updates from GitHub</p>
             </div>
             <button type="button" id="checkUpdates">Check for Updates</button>
@@ -213,14 +213,14 @@
             id="preferences"
             dir="auto"
             maxlength="3000"
-            placeholder="How should Opensky work with you?"
+            placeholder="How should OpenDive work with you?"
             rows="3"
           ></textarea>
           <label class="row"
             >Slower mouse movement <input type="checkbox" id="slow"
           /></label>
           <p>
-            While working, Opensky moves to the tray. Use the shortcut to bring
+            While working, OpenDive moves to the tray. Use the shortcut to bring
             it back, or choose Stop from the tray.
           </p>
           <details>

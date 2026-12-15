@@ -4,7 +4,7 @@
   "version": "0.6.3",
   "private": true,
   "description": "Control your desktop by voice or text",
-  "author": "Saad Kamal and Opensky contributors",
+  "author": "Aryan Verma",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
@@ -35,10 +35,10 @@
     "npmRebuild": false,
     "publish": {
       "provider": "generic",
-      "url": "https://github.com/saadkamal/opensky/releases/latest/download/",
+      "url": "https://github.com/Aryan418-dev/opendive/releases/latest/download/",
       "publisherName": [
-        "Monstar Lab Pte Ltd"
-      ]
+      "Aryan Verma"
+    ]
     },
     "mac": {
       "target": [
@@ -129,11 +129,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saadkamal/opensky.git"
+    "url": "git+https://github.com/Aryan418-dev/opendive.git"
   },
-  "homepage": "https://github.com/saadkamal/opensky",
+  "homepage": "https://github.com/Aryan418-dev/opendive",
   "bugs": {
-    "url": "https://github.com/saadkamal/opensky/issues"
+    "url": "https://github.com/Aryan418-dev/opendive/issues"
   },
   "engines": {
     "node": ">=22.13.0"

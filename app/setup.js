@@ -166,16 +166,16 @@ function refreshVoice() {
     : "You can check access now. Choose a voice model or enable local speech to listen.";
   $("voiceNote").textContent =
     selected() === "minicpm"
-      ? "Starts streaming mic audio and screen images to the local MiniCPM server when Opensky opens."
+      ? "Starts streaming mic audio and screen images to the local MiniCPM server when OpenDive opens."
       : localProviders.includes(selected()) || selected() === "vercel"
         ? "Starts the microphone on launch. Whisper transcribes speech locally. Your selected vision model gets text and screen images as needed."
         : live
-          ? "Opening Opensky will stream your mic and primary screen to " +
+          ? "Opening OpenDive will stream your mic and primary screen to " +
             (selected() === "gemini" ? "Google" : "OpenRouter and Google") +
             " until you stop. API charges may apply."
           : selected() === "api"
-            ? "Starts streaming microphone audio to OpenAI when Opensky opens."
-            : "Starts the microphone when Opensky opens. Spoken commands and screen images go to " +
+            ? "Starts streaming microphone audio to OpenAI when OpenDive opens."
+            : "Starts the microphone when OpenDive opens. Spoken commands and screen images go to " +
               names[selected()] +
               ".";
   buttons();
@@ -426,7 +426,7 @@ async function checkPermission(name) {
         " access failed. " +
         message(e) +
         (prefs.platform === "darwin"
-          ? " After granting access, quit and reopen Opensky."
+          ? " After granting access, quit and reopen OpenDive."
           : ""),
     );
   }
@@ -491,7 +491,7 @@ async function openSettings(saved, reconnect = false) {
   prefs = saved || (await sky.invoke("settings"));
   tested.clear();
   first = !prefs.onboarded;
-  $("title").textContent = first ? "Welcome to Opensky" : "Opensky settings";
+  $("title").textContent = first ? "Welcome to OpenDive" : "OpenDive settings";
   $("subtitle").textContent = first
     ? "Choose a connection, then check access."
     : "Manage your connection and desktop access.";
@@ -499,7 +499,7 @@ async function openSettings(saved, reconnect = false) {
   $("settings").hidden = false;
   $("shortcut").textContent = prefs.shortcut;
   $("pointerMode").value = prefs.pointerMode;
-  $("appVersion").textContent = "Opensky " + prefs.version;
+  $("appVersion").textContent = "OpenDive " + prefs.version;
   $("updateRow").hidden = !prefs.packaged;
   $("automaticUpdates").checked = prefs.automaticUpdates;
   $("provider").value = prefs.provider;

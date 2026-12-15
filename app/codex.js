@@ -126,7 +126,7 @@ class Server {
     await this.request("initialize", {
       clientInfo: {
         name: "opensky",
-        title: "Opensky",
+        title: "OpenDive",
         version: require("../package.json").version,
       },
       capabilities: { experimentalApi: true },
@@ -173,7 +173,7 @@ class Subscription {
   }
   async start() {
     if (!(await this.server.account()))
-      throw Error("Sign in with ChatGPT in Opensky Settings.");
+      throw Error("Sign in with ChatGPT in OpenDive Settings.");
     const { data } = await this.server.request("model/list");
     const models = require("./providers").codexModels(data);
     const model = this.model

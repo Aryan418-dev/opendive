@@ -137,7 +137,7 @@ const updates = new Updates({
   busy: () => busy || voice,
   beforeRestart: () => stop(),
   progress: (text) => {
-    tray?.setToolTip(text || (voice ? listeningTip() : "Opensky"));
+    tray?.setToolTip(text || (voice ? listeningTip() : "OpenDive"));
     ui("updateProgress", text);
   },
 });
@@ -295,19 +295,19 @@ function stop(message = "") {
   live = null;
   voice = busy = false;
   visibility?.restore();
-  tray?.setToolTip("Opensky");
+  tray?.setToolTip("OpenDive");
   globalShortcut.unregister("Escape");
   ui("reset");
   status(message);
 }
 function listeningTip() {
   return liveModels[provider()] || provider() === "minicpm"
-    ? "Opensky · Sharing screen and microphone"
-    : "Opensky · Listening";
+    ? "OpenDive · Sharing screen and microphone"
+    : "OpenDive · Listening";
 }
 function finish(message) {
   visibility?.restore();
-  tray?.setToolTip(voice ? listeningTip() : "Opensky");
+  tray?.setToolTip(voice ? listeningTip() : "OpenDive");
   disarm();
   busy = false;
   status(message);
@@ -483,7 +483,7 @@ async function act(steps, localOnly = false) {
       if (token !== epoch) return;
       const file = path.join(
         app.getPath("videos"),
-        "Opensky-" + Date.now() + ".webm",
+        "OpenDive-" + Date.now() + ".webm",
       );
       await fs.promises.writeFile(file, Buffer.from(data));
       result = "Saved " + file;
@@ -603,7 +603,7 @@ function connect() {
   let settled;
   function prepare() {
     if (visibility.park()) {
-      tray.setToolTip(voice ? listeningTip() : "Opensky · Working");
+      tray.setToolTip(voice ? listeningTip() : "OpenDive · Working");
       settled = delay(55);
     }
   }
@@ -896,14 +896,14 @@ else
         .createFromPath(path.join(__dirname, "../assets/tray.png"))
         .resize({ width: 18, height: 18 }),
     );
-    tray.setToolTip("Opensky");
+    tray.setToolTip("OpenDive");
     tray.setContextMenu(
       Menu.buildFromTemplate([
-        { label: "Show Opensky", click: show },
+        { label: "Show OpenDive", click: show },
         { label: "Stop", click: () => stop() },
         { label: "Check for Updates…", click: () => updates.check() },
         { type: "separator" },
-        { label: "Quit Opensky", click: () => app.quit() },
+        { label: "Quit OpenDive", click: () => app.quit() },
       ]),
     );
     tray.on("click", show);
