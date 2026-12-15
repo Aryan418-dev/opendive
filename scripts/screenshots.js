@@ -1,10 +1,10 @@
-// Render only the isolated Opensky windows. Never capture the user's desktop.
+// Render only the isolated OpenDive windows. Never capture the user's desktop.
 const { app, BrowserWindow, nativeTheme } = require("electron");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { setTimeout: wait } = require("node:timers/promises");
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-gallery-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opendive-gallery-"));
 app.setPath("userData", dir);
 for (const name of [
   "OPENAI_API_KEY",
@@ -12,7 +12,7 @@ for (const name of [
   "OPENROUTER_API_KEY",
   "GEMINI_API_KEY",
   "HYPRLAND_INSTANCE_SIGNATURE",
-  "OPENSKY_MODEL",
+  "OPENDIVE_MODEL",
 ])
   delete process.env[name];
 const output =
