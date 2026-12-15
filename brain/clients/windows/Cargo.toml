@@ -1,0 +1,19 @@
+[package]
+name = "opendive-windows"
+description = "OpenDive client for Windows"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "opendive-windows"
+path = "src/main.rs"
+
+[dependencies]
+opendive-client-core.workspace = true
+
+# The Windows backends add Microsoft's `windows` crate here, pinned exactly,
+# under [target.'cfg(windows)'.dependencies], with only the features used
+# (Graphics_Capture, Win32_UI_Accessibility, Win32_UI_Input_KeyboardAndMouse, ...).
