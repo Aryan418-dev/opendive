@@ -1,6 +1,6 @@
 {
-  "name": "opensky",
-  "productName": "Opensky",
+  "name": "opendive",
+  "productName": "OpenDive",
   "version": "0.6.3",
   "private": true,
   "description": "Control your desktop by voice or text",
@@ -26,7 +26,7 @@
     "costs": "node scripts/costs.js"
   },
   "build": {
-    "appId": "app.opensky.desktop",
+    "appId": "app.opendive.desktop",
     "files": [
       "app/**",
       "assets/**",
@@ -96,7 +96,7 @@
         "assets/icon.png"
       ]
     },
-    "artifactName": "Opensky-${version}-${os}-${arch}.${ext}",
+    "artifactName": "OpenDive-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],

@@ -38,7 +38,9 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-# An open-source alternative to [OpenAI Skydive](https://openai.com/index/meet-skydive/)
+# OpenDive
+
+> **OpenDive** is a fork of [Opensky](https://github.com/saadkamal/opensky) by Saad Kamal (MIT), combined with the [Freefall](https://github.com/walidboulanouar/freefall) engine by Walid Boulanouar (MIT). The Electron app in this repo runs today on macOS, Windows and Linux; [`freefall/`](freefall/README.md) is the macOS Swift + Python engine, vendored here as the source of the architecture we are porting into the app. See [The Freefall engine](#the-freefall-engine) below.
 
 **Opensky lets you control your desktop by voice or text on macOS, Windows and Linux.**
 
@@ -269,3 +271,18 @@ If you try Opensky on a new desktop, I’d love to hear which shortcuts worked a
 Opensky is an independent project. You can use, change and fork the app under the [MIT license](LICENSE). The desktop drivers, tests and artwork are here too. You don’t need an Opensky account or a private backend. Third-party tools, models and hosted services have their own terms. [Benchmark credits](demo/README.md#credits).
 
 Copyright 2026 Saad Kamal and Opensky contributors.
+
+## The Freefall engine
+
+`freefall/` holds Walid Boulanouar's Freefall, an independent MIT Skydive alternative: a Python brain (planner that streams one command per line, a fast decision model for quick judgments, a rule-based safety gate, six timing clocks, an MCP server so other agents can drive it), a Swift menu-bar app for macOS 14+, a versioned protocol, and Rust clients for Windows and Linux.
+
+What we take from it into the OpenDive app, in order:
+
+1. **Dry-run mode.** Plan on the real screen and show where it would act, clicking nothing.
+2. **Decision model split.** Bounded questions (is this speech for me, is the step done, is this action risky) go to a fast model so the big model only plans.
+3. **Safety gate.** Confirmation before sends, deletes, payments and credentials; Background, Drive and Guide modes.
+4. **Command grammar.** Millisecond offline commands beyond the ones Opensky already ships.
+5. **Timing clocks.** Six per-action latency measurements logged to JSONL, with replay and bench commands.
+6. **MCP server.** Other agents (Codex, Cursor, Claude Code) start tasks and send commands through the same safety gate.
+
+The upstreams stay MIT; their READMEs ship inside each engine. Demo note: two large upstream demo videos (stargazing, opensky) stay on the upstream site rather than this repo; their links still work.
