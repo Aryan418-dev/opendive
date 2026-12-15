@@ -29,6 +29,9 @@ const {
   whisperLanguage,
 } = require("./languages");
 const { LocalCommands, folders, programs, validate } = require("./commands");
+const guard = require("./guard");
+const clocks = require("./clocks");
+const control = require("./control");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
@@ -170,6 +173,8 @@ function settings() {
     languages: languageCatalog(),
     preferences: config.preferences || "",
     slow: !!config.slow,
+    dryRun: !!config.dryRun,
+    safetyGate: config.safetyGate !== false,
     pointerMode: pointerMode(config.pointerMode),
     speed: config.speed || "",
     shortcut,
@@ -433,6 +438,42 @@ async function openProgram(name) {
   else await shell.openExternal(target);
 }
 async function act(steps, localOnly = false) {
+  const plan = validate(steps);
+  if (config.dryRun) {
+    const list = plan
+      .map(
+        (s) =>
+          s.action +
+          (s.text ? " " + s.text : "") +
+          (s.dy ? " " + s.dy : "") +
+          (s.x != null ? " @" + s.x + "," + s.y : ""),
+      )
+      .join("; ");
+    console.log("[OpenDive] dry run:", list);
+    return (
+      "Dry run, nothing executed (" +
+      plan.length +
+      (plan.length === 1 ? " action" : " actions") +
+      "): " +
+      list
+    );
+  }
+  const gate = guard.check(plan);
+  if (config.safetyGate !== false && gate.blocked)
+    throw Error(
+      "Safety gate refused: " +
+        gate.reasons.join("; ") +
+        ". Allow it in OpenDive settings if you meant it.",
+    );
+  const clock = clocks.begin(plan.map((s) => s.action));
+  try {
+    return await actRun(steps, localOnly, clock);
+  } catch (e) {
+    clock.fail(e);
+    throw e;
+  }
+}
+async function actRun(steps, localOnly = false, clock = null) {
   disarm();
   if (!localOnly) shortcuts.reset();
   const token = epoch;
@@ -458,6 +499,7 @@ async function act(steps, localOnly = false) {
     let observed;
     if (!["label", "line", "box", "open", "record"].includes(a))
       observed = await check();
+    if (clock) clock.lap(a);
     status(a.replaceAll("_", " ") + "…");
     if (["label", "box", "line"].includes(a)) {
       mark(s);
@@ -567,6 +609,7 @@ async function act(steps, localOnly = false) {
     }
     if (!localOnly) await delay(config.slow ? 250 : 55);
   }
+  if (clock) clock.end();
   return result;
 }
 function configured() {
@@ -841,6 +884,7 @@ if (!app.requestSingleInstanceLock() || process.argv.includes("--stop"))
   app.quit();
 else
   app.whenReady().then(() => {
+    control.start({ act, clocks, settings });
     configPath = path.join(app.getPath("userData"), "preferences.json");
     if (fs.existsSync(configPath)) {
       try {

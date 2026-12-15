@@ -22,6 +22,16 @@
         border-radius: 12px;
         box-shadow: 0 0 0 2px #ffffffd9;
         background: #ffffff12;
+        animation: pulseRing 1.6s ease-in-out infinite;
+      }
+    @keyframes pulseRing {
+        0%,
+        100% {
+          box-shadow: 0 0 0 2px #ffffffd9;
+        }
+        50% {
+          box-shadow: 0 0 0 4px #ffffffb3;
+        }
       }
     </style>
   </head>

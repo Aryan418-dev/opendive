@@ -469,3 +469,38 @@ footer button {
 #command #go {
   color: light-dark(#ffffff, #101010);
 }
+
+/* OpenDive brand polish: motion, focus ring, scrollbars */
+button,
+input,
+textarea,
+summary,
+#provider {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+input:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px light-dark(#14141414, #f2f2f21f);
+}
+button:active {
+  transform: scale(0.96);
+}
+input {
+  caret-color: var(--blue);
+}
+summary::marker {
+  color: var(--muted);
+}
+#answer::-webkit-scrollbar,
+#settings::-webkit-scrollbar {
+  width: 8px;
+}
+#answer::-webkit-scrollbar-thumb,
+#settings::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}

@@ -42,3 +42,18 @@
 .box span {
   transform: translateY(-110%);
 }
+
+@keyframes labelPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.label span,
+.line span {
+  animation: labelPop 0.18s ease-out;
+}

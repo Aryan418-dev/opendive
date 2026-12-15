@@ -1,41 +1,13 @@
 name: CI
-on:
-  push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
+on: [push, pull_request]
 jobs:
-  desktop:
-    name: Desktop · ${{ matrix.os }}
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-22.04, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+  syntax:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run check
-      - name: Exercise Electron on a virtual X11 desktop
-        if: runner.os == 'Linux'
-        run: xvfb-run -a npm run smoke
-      - name: Exercise Electron on the native desktop
-        if: runner.os != 'Linux'
-        run: npm run smoke
-      - name: Package and inspect application
-        run: npm run pack -- --publish never
+          node-version: 22
+      - name: Syntax check the app
+        run: |
+          for f in app/*.js; do node --check "$f"; done

@@ -506,6 +506,8 @@ async function openSettings(saved, reconnect = false) {
   loadLanguages();
   $("preferences").value = prefs.preferences;
   $("slow").checked = prefs.slow;
+  $("dryRun").checked = !!prefs.dryRun;
+  $("safetyGate").checked = prefs.safetyGate !== false;
   $("autoListen").checked = prefs.autoListen;
   tabs("Connection");
   sky.send("resize", document.querySelector("main").offsetHeight + 32);
@@ -550,6 +552,8 @@ async function save(listen) {
       remove,
       preferences: $("preferences").value,
       slow: $("slow").checked,
+      dryRun: $("dryRun").checked,
+      safetyGate: $("safetyGate").checked,
       autoListen: canSpeak() && $("autoListen").checked && (!first || start),
     });
     applyLanguage(prefs);
