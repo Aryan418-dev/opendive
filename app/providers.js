@@ -47,7 +47,7 @@ function modelSettings(config, env = process.env) {
   return {
     ...defaults,
     ollama: config.model || defaults.ollama,
-    api: env.OPENSKY_MODEL || defaults.api,
+    api: env.OPENDIVE_MODEL || defaults.api,
     ...config.models,
   };
 }
